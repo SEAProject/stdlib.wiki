@@ -1,6 +1,10 @@
 # String 
 
-String is a object-oriented primitive of Scalar that accept only string scalar. 
+String is a object-oriented primitive of Scalar that accept only these following types : 
+- scalar
+- stdlib::string
+- stdlib::integer
+- stdlib::boolean (casted to TRUE or FALSE Scalar string value).
 
 ```perl
 use stdlib::util; 
@@ -8,7 +12,8 @@ use stdlib::string qw(isString);
 
 my $str = stdlib::string->new('hello world!');
 print $str->valueOf; # hello world!
-print isString($str); # 1
+print isString($str)->valueOf; # 1
+print typeOf $str; // stdlib::string
 ```
 
 ## Direct update
@@ -78,17 +83,17 @@ Return true or false wrapped in a Boolean primitive if the Scalar/String is equa
 ```perl
 my $a = stdlib::string->new('hello world');
 my $b = stdlib::string->new('hello world');
-if($a->isEqual($b)->valueOf() == TRUE) {
+if($a->isEqual($b)->true) {
     # do work here!
 }
-if($a->isEqual('hello world')->valueOf() == TRUE) {
+if($a->isEqual('hello world')->true) {
     # do work here!
 }
 ```
 
 ---
 
-### substr(start,length) 
+### substr(start, length) 
 ```ts
 substr(start: Scalar | Integer = 0,length: Scalar | Integer = 1) : String
 ``` 
