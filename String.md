@@ -35,7 +35,14 @@ print $str2->valueOf; # hello world
 
 ## methods 
 
-### valueOf() 
+```ts
+updateValue(newValue: Scalar) : String
+```
+
+update the internal Scalar value
+
+---
+
 ```ts
 valueOf() : Scalar
 ```
@@ -44,12 +51,13 @@ Return the scalar value of the String object.
 
 ---
 
-### length()
 ```ts
 length() : Integer
 ```
 
 Return the length of the String object. The length Scalar is wrapped into a Integer primitive.
+
+Example 
 
 ```perl
 my $a = stdlib::string->new('abc');
@@ -58,7 +66,6 @@ print $a->length->valueOf; # 3
 
 ---
 
-### clone()
 ```ts
 clone() : String
 ```
@@ -73,7 +80,6 @@ print $b->valueOf; # hello world
 
 ---
 
-### isEqual(value)
 ```ts
 isEqual(value: Scalar | String) : Boolean
 ```
@@ -93,7 +99,6 @@ if($a->isEqual('hello world')->true) {
 
 ---
 
-### substr(start, length) 
 ```ts
 substr(start: Scalar | Integer = 0,length: Scalar | Integer = 1) : String
 ``` 
@@ -107,13 +112,10 @@ print $a->substr(0,3)->valueOf; # hel
 
 ---
 
-### slice(start,length)
-
 Same as **substr** method.
 
 ---
 
-### last() 
 ```ts
 last() : String
 ```
@@ -127,7 +129,6 @@ print $a->last->valueOf; # c
 
 ---
 
-### charAt(index) 
 ```ts
 charAt(index: Scalar | Integer) : String
 ``` 
@@ -141,7 +142,6 @@ print $str->charAt(0)->valueOf; # a
 
 ---
 
-### charCodeAt(index)
 ```ts
 charCodeAt(index: Scalar | Integer) : Integer
 ```
@@ -155,7 +155,38 @@ print $a->charCodeAt(0)->valueOf; # 32
 
 --- 
 
-### concat(...Arguments)
 ```ts
-concat(...Arguments: Scalar | String) : String | Self
+concat(...args: Scalar[] | String[]) : String | Self
 ```
+
+Concat a another String or Scalar value with the current one.
+
+```perl
+my $str = stdlib::string->new('hello');
+$str->concat(' world', stdlib::string->new('!'));
+print $str->valueOf; // stdout: hello world!
+```
+
+---
+
+```ts
+repeat(repeatCount: Integer = 1): String
+```
+
+Repeat the string `x` time. 
+
+---
+
+```ts
+toLowerCase(): String
+```
+
+Lower case the string.
+
+---
+
+```ts
+toUpperCase(): String
+```
+
+Lower case the string.
